@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { formatDate, list, parseFrontmatter } from "./frontmatter";
 import { FOLIO_FIRST_WRITING, type Writing } from "./writings";
 
 /**
@@ -13,50 +14,6 @@ export interface LoadedWriting extends Writing {
 }
 
 const DIR = path.join(process.cwd(), "content", "writings");
-
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-
-function formatDate(value: string, file: string) {
-  const m = value.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
-  if (!m) {
-    throw new Error(`${file}: date must be YYYY-MM or YYYY-MM-DD, got "${value}".`);
-  }
-  const month = MONTHS[Number(m[2]) - 1];
-  if (!month) throw new Error(`${file}: month out of range in "${value}".`);
-  return `${month} ${m[1]}`;
-}
-
-/**
- * A deliberately small frontmatter reader: `key: value` lines between two `---`
- * fences, with lists written either `[a, b]` or `a, b`. Enough for the six keys
- * a text carries, and nothing to learn beyond what the files already show.
- */
-function parseFrontmatter(raw: string, file: string) {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!match) throw new Error(`${file}: missing the --- frontmatter block at the top.`);
-
-  const data: Record<string, string> = {};
-  for (const line of match[1].split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-    const at = trimmed.indexOf(":");
-    if (at === -1) throw new Error(`${file}: cannot read frontmatter line "${trimmed}".`);
-    data[trimmed.slice(0, at).trim()] = trimmed.slice(at + 1).trim();
-  }
-  return { data, body: match[2] };
-}
-
-function list(value: string | undefined): string[] {
-  if (!value) return [];
-  return value
-    .replace(/^\[|\]$/g, "")
-    .split(",")
-    .map((v) => v.trim().replace(/^["']|["']$/g, ""))
-    .filter(Boolean);
-}
 
 function required(data: Record<string, string>, key: string, file: string) {
   const value = data[key];
