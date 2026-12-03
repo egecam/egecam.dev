@@ -1,4 +1,4 @@
-<!-- ---
+---
 title: Musicians in the era of streaming: Muted, then mined
 lang: en
 topics: [culture, data]
@@ -26,4 +26,3 @@ This means that many of the independent releasers are unpaid for their work; mor
 From a Marxian perspective, the current environment of streaming technologies, as past human labour embodied in algorithms, can be seen as a bridging platform between the living labour that generates surplus value and the owners of technology, who are not only interested in capitalising on the new value but also in herding and searching for new sources of data, specifically in the Global South, where labour is destined to receive the smallest piece of the cake.{^Marx, K. (1976). *Capital: A critique of political economy, Vol. 1* (B. Fowkes, Trans.). Penguin. (Original work published 1867). See Chapter 15, "Machinery and Large-Scale Industry".}
 
 One question remains unanswered: do we actually need to optimise culture at the expense of genuineness, authenticity and honesty? Numerical expectations over recreative fulfilment lead creators to act as analysts whose work is also seen as a free-to-use resource by companies that position themselves as competitors in the race against the very artists from whom their machine-generated content is sourced. The future of musical expression is under threat of becoming a commodity not only for financial objectives; the current environment is also risking art fully becoming a piece of data, and musicians shifting from being creatives to simple subjects of capital accumulation.{^A note on AI: The ideas, arguments, personal experience and the phrasing in this text are my own. Claude (Anthropic) was used for grammar and spelling corrections, and for checking and formatting the references. Some sentences, including parts of the footnotes, were drafted with its help and then revised by me.}
--->
