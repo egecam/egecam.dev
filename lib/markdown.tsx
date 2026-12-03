@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import { Mark, MarginalNote } from "@/components/Marginalia";
 import Plate, { InlinePlate } from "@/components/Plate";
+import type { ResolvedPlate } from "@/lib/images";
+
+/** Looks a plate up somewhere other than the registry (the writing desk). */
+export type PlateResolver = (id: string) => ResolvedPlate;
 
 /**
  * A very small markup, sized to exactly what this design can show. Full
@@ -97,7 +101,7 @@ function paragraph(
 }
 
 /** Turn an article body into the page's elements. */
-export function renderMarkdown(body: string): ReactNode {
+export function renderMarkdown(body: string, resolve?: PlateResolver): ReactNode {
   const blocks = body
     .trim()
     .split(/\n\s*\n/)
@@ -113,7 +117,9 @@ export function renderMarkdown(body: string): ReactNode {
     if (match) {
       const rest = block.slice(match[0].length).trim();
       // On its own line, the plate stands at full measure.
-      if (!rest) return <Plate key={key} id={match[1]} className="plate--full" />;
+      if (!rest) {
+        return <Plate key={key} id={match[1]} className="plate--full" plate={resolve?.(match[1])} />;
+      }
 
       const versal = !seenParagraph;
       const indent = seenParagraph;
@@ -121,7 +127,14 @@ export function renderMarkdown(body: string): ReactNode {
       return paragraph(rest, key, {
         versal,
         indent,
-        plate: <InlinePlate key={`${key}-plate`} id={match[1]} align={match[2] === "right" ? "right" : "left"} />,
+        plate: (
+          <InlinePlate
+            key={`${key}-plate`}
+            id={match[1]}
+            align={match[2] === "right" ? "right" : "left"}
+            plate={resolve?.(match[1])}
+          />
+        ),
       });
     }
 

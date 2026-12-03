@@ -71,6 +71,36 @@ not the file. It appears on every article.
 
 ---
 
+## The writing desk
+
+`/masa` is a private page for writing, previewing and publishing without a
+checkout — it works the same on an iPad. It is not linked from anywhere and is
+not indexed.
+
+- **Write** on the left, and the right pane shows the article page itself
+  (the same `ArticleView` and `renderMarkdown` the site uses), with folio, plates
+  and marginal notes.
+- **Metinler** lists `content/writings/` and `draft/` straight from GitHub;
+  open any of them to edit.
+- **Görseller** takes a new plate: give it an id, pick the image (it is resized
+  to 2000px in the browser), write its caption.
+- **Yayınla** sends everything as one commit: the text, any new plate in
+  `public/plates/` and its `images.json` entry. A text opened from `draft/` and
+  published moves — the draft is deleted in the same commit. A text the build
+  would refuse cannot be published live; it can still be saved as a draft.
+  Vercel deploys the commit as usual.
+
+It needs two environment variables on Vercel (see `.env.example`):
+
+| | |
+|---|---|
+| `DESK_PASSWORD` | The one password. Changing it signs every session out. |
+| `GITHUB_TOKEN` | A fine-grained token for this repository only, with *Contents: Read and write*. It stays on the server. |
+
+`GITHUB_REPO` and `GITHUB_BRANCH` default to `egecam/egecam.dev` and `main`.
+
+---
+
 ## Images
 
 `images.json` is the registry. One entry per plate, keyed by the id you use in
